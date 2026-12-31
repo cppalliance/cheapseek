@@ -104,23 +104,6 @@ curl http://127.0.0.1:54321/v1/chat/completions \
 }
 ```
 
-**The Runvil Gateway** reaches it as a remote OpenAI endpoint. An entry of this shape follows the Gateway's own example config. It is untested here: the tests of this repository talk to the server directly.
-
-```toml
-[[endpoint]]
-id = "cheapseek"
-protocol = "openai"
-base_url = "http://127.0.0.1:54321/v1"
-api_key = ""
-
-[[model]]
-name = "cheapseek"
-description = "A rule-based stand-in for tests"
-context = 8192
-upstream = "cheapseek"
-endpoints = ["cheapseek"]
-```
-
 **A Rust test** can skip the process and run the server on a listener of its own:
 
 ```rust

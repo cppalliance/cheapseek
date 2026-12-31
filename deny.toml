@@ -14,7 +14,13 @@ version = 2
 unmaintained = "workspace"
 yanked = "deny"
 # Reviewed advisories consciously accepted go here, each with a rationale.
-ignore = []
+ignore = [
+    # eventsource-stream 0.2.3 panics on a leading UTF-8 BOM. It is only a
+    # dev-dependency (via async-openai 0.43.0, both latest on crates.io with no
+    # fixed release yet), and tests only read CheapSeek's own SSE output, which
+    # never starts with a BOM.
+    { id = "RUSTSEC-2026-0733", reason = "dev-dependency only via async-openai; no fixed release yet; server SSE never emits a leading BOM" },
+]
 
 [licenses]
 version = 2

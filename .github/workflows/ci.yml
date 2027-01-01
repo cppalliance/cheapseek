@@ -136,8 +136,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: taiki-e/install-action@3f74d7c16a4242f1c95561e98edc25d36adb4375 # v2
+      - uses: cppalliance/.github/.github/actions/runvil-ensure-cargo-tool@3064effb2bc886b0ba8d4421274ab35d2ebfd573
         with:
+          binary: cargo-llvm-cov
           tool: cargo-llvm-cov
 
       - name: Cache cargo
@@ -191,9 +192,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: taiki-e/install-action@3f74d7c16a4242f1c95561e98edc25d36adb4375 # v2
+      - uses: cppalliance/.github/.github/actions/runvil-ensure-cargo-tool@3064effb2bc886b0ba8d4421274ab35d2ebfd573
         with:
-          tool: cargo-deny,cargo-about
+          binary: cargo-deny
+          tool: cargo-deny
+
+      - uses: cppalliance/.github/.github/actions/runvil-ensure-cargo-tool@3064effb2bc886b0ba8d4421274ab35d2ebfd573
+        with:
+          binary: cargo-about
+          tool: cargo-about
 
       - name: cargo deny
         run: cargo deny check
